@@ -30,8 +30,8 @@ print("=" * 60)
 print("1. DATA LOADING")
 print("=" * 60)
 
-df_mat = pd.read_csv('data/student-mat.csv', sep=';')
-df_por = pd.read_csv('data/student-por.csv', sep=';')
+df_mat = pd.read_csv('data/student-mat.csv')
+df_por = pd.read_csv('data/student-por.csv')
 
 print(f"Mathematics students: {len(df_mat)}")
 print(f"Portuguese students: {len(df_por)}")
@@ -103,8 +103,11 @@ print(f"Group 1 (famsup=yes): n={n1}, p={p1:.4f}")
 print(f"Group 2 (famsup=no):  n={n2}, p={p2:.4f}")
 print(f"Pooled proportion: {p_pool:.4f}")
 
-# Two-proportion z-test
-z_stat, p_val = stats.proportions_ztest([group1.sum(), group2.sum()], [n1, n2])
+# Two-proportion z-test (manual implementation)
+p_pool = (group1.sum() + group2.sum()) / (n1 + n2)
+se = np.sqrt(p_pool * (1 - p_pool) * (1/n1 + 1/n2))
+z_stat = (p1 - p2) / se
+p_val = 2 * (1 - stats.norm.cdf(abs(z_stat)))
 print(f"\nz-statistic: {z_stat:.4f}")
 print(f"p-value: {p_val:.6f}")
 print(f"Significant at alpha=0.05: {'Yes' if p_val < 0.05 else 'No'}")
