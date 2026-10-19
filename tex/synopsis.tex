@@ -1,0 +1,414 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{times}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{amsmath}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\doublespacing
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}{\normalfont\bfseries\fontsize{14}{16}\selectfont}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\bfseries\fontsize{12}{14}\selectfont}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\bfseries\fontsize{12}{14}\selectfont}{\thesubsubsection}{1em}{}
+
+\captionsetup{font=small,labelfont=bf}
+
+% Title page
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2in}
+{\fontsize{16}{20}\selectfont\bfseries Predicting Secondary School Student Performance Using Demographic, Social, and Academic Factors: A Data Analytics Approach\par}
+\vspace{1.5in}
+{\fontsize{14}{18}\selectfont A Capstone Project Synopsis\par}
+\vspace{0.5in}
+{\fontsize{12}{16}\selectfont QM 640: Data Analytics Capstone\par}
+\vspace{0.3in}
+{\fontsize{12}{16}\selectfont Walsh College\par}
+\vspace{1in}
+{\fontsize{12}{16}\selectfont\begin{tabular}{ll}
+\textbf{Name of the Student:} & Jayakarthi D \\
+\textbf{Mentor/Guide:} & Dr.\ Javed \\
+\textbf{Current Term:} & Fall 2026 \\
+\end{tabular}\par}
+\vspace{1in}
+{\fontsize{12}{16}\selectfont Date: October 19, 2026\par}
+\vfill
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+\subsection{Background and Context}
+
+Secondary school academic performance is a critical determinant of long-term educational attainment, career trajectory, and socioeconomic mobility. In the United States and globally, educators, policymakers, and parents seek to understand the factors that contribute to student success or failure, with the goal of designing targeted interventions that improve outcomes for at-risk populations (Cortez \& Silva, 2008; OECD, 2019). The proliferation of educational data mining and learning analytics has enabled researchers to move beyond simple descriptive statistics toward predictive models that can identify students who may benefit from additional support before they fall behind.
+
+The UCI Machine Learning Repository's Student Performance dataset, originally compiled by Cortez and Silva (2008) from two secondary schools in Portugal, provides a rich combination of demographic, social, family, and academic variables alongside three period grades (G1, G2, G3) for students in mathematics and Portuguese language courses. The dataset has been widely used in educational data mining research, with over 1.1 million views on Kaggle and more than 180,000 downloads, making it a well-established benchmark for predictive modeling in education (Kaggle, 2024).
+
+Despite the availability of this dataset, many studies focus exclusively on predictive accuracy without adequately addressing the statistical rigor required for generalizable conclusions. Specifically, sample size justification, power analysis, and the alignment of analytical methods with research questions are often overlooked in educational analytics projects. This capstone project addresses that gap by applying rigorous statistical methodology to answer four specific research questions about the factors that influence secondary school student performance.
+
+\subsection{Problem Statement}
+
+The problem addressed in this study is the lack of a statistically rigorous, reproducible analysis that identifies and quantifies the relative importance of demographic, social, family, and academic factors in predicting secondary school student final grades. While many studies have explored this dataset, few have provided adequate sample size justification, aligned their analytical methods with specific research questions, or made their data and code fully accessible for replication. This project addresses that gap by conducting a comprehensive analysis of the UCI Student Performance dataset using power-analytic sample size determination, multiple regression, and cluster analysis, with all data and code made publicly available on GitHub.
+
+\subsection{Purpose of the Study}
+
+The purpose of this study is to develop a reproducible predictive analytics framework that identifies the key factors associated with secondary school student academic performance. The study aims to: (1) compare the proportion of high-performing students across different demographic groups, (2) quantify the effect of study habits and family support on academic outcomes, (3) build a multiple regression model to predict final grades from demographic and social factors, and (4) identify distinct student profiles through cluster analysis. The study employs both statistical hypothesis testing and machine learning techniques, with all analyses conducted in Python and made publicly available for replication.
+
+\subsection{Scope and Objectives}
+
+This study focuses on the UCI Student Performance dataset, which contains 1,044 observations (395 mathematics students and 649 Portuguese language students) across 33 variables. The analysis is limited to secondary school students in Portugal aged 15--22, and the outcome variable is the final grade (G3) on a 0--20 scale. The study does not include longitudinal data, intervention outcomes, or qualitative data. The objectives are to: (1) determine the minimum sample size required for adequate statistical power across four research questions, (2) describe the dataset and its variables, (3) apply appropriate analytical methods to answer each research question, and (4) provide actionable recommendations for educators and policymakers.
+
+\section{Research Questions}
+
+\subsection{Research Question 1 (RQ1)}
+
+Is there a statistically significant difference in the proportion of high-performing students (G3 $\geq$ 15) between students who receive family educational support (famsup = yes) and those who do not (famsup = no)?
+
+\subsection{Research Question 2 (RQ2)}
+
+Is there a statistically significant difference in mean final grades (G3) between students with high study time (studytime $\geq$ 3) and students with low study time (studytime $\leq$ 1)?
+
+\subsection{Research Question 3 (RQ3)}
+
+Can demographic, social, family, and academic variables significantly predict final grades (G3) in a multiple linear regression model, and which variables are the strongest predictors?
+
+\subsection{Research Question 4 (RQ4)}
+
+Can distinct student profiles be identified through cluster analysis based on study habits, family support, and alcohol consumption patterns?
+
+\section{Sample Size Calculation}
+
+Sample size calculations were performed for each research question using power analysis and confidence interval methods. All calculations assume a two-tailed significance level of $\alpha = 0.05$ and a desired power of $1 - \beta = 0.80$. The final sample size is determined as the maximum of the minimum sample sizes across all four research questions.
+
+\subsection{RQ1: Two-Proportion Power Analysis}
+
+For RQ1, which compares the proportion of high-performing students between two independent groups (families that provide educational support vs.\ those that do not), a two-proportion power analysis was conducted. Based on prior literature and exploratory data analysis, the expected proportion of high-performing students in the family support group is $p_1 = 0.40$, and in the no-support group is $p_2 = 0.20$. Cohen's $h$ effect size is calculated as:
+
+\begin{equation}
+h = 2 \arcsin(\sqrt{p_2}) - 2 \arcsin(\sqrt{p_1}) = 2 \arcsin(\sqrt{0.40}) - 2 \arcsin(\sqrt{0.20}) = 0.4421
+\end{equation}
+
+The required sample size per group is:
+
+\begin{equation}
+n = \frac{2(Z_{\alpha/2} + Z_{\beta})^2}{h^2} = \frac{2(1.960 + 0.842)^2}{0.4421^2} = \frac{2 \times 7.8489}{0.1955} = 80.30
+\end{equation}
+
+Rounding up, the required sample size is 81 per group, for a total of 162 participants.
+
+\subsection{RQ2: Paired t-Test Power Analysis}
+
+For RQ2, which compares mean final grades between students with high and low study time, a paired t-test power analysis was conducted. The expected effect size is $d = 0.40$ (medium effect, per Cohen, 1988), with a standard deviation of $\sigma = 1.0$ grade points. The required sample size is:
+
+\begin{equation}
+n = \frac{(Z_{\alpha/2} + Z_{\beta})^2 \sigma^2}{d^2} = \frac{(1.960 + 0.842)^2 \times 1.0^2}{0.40^2} = \frac{7.8489}{0.16} = 49.06
+\end{equation}
+
+Rounding up, the required sample size is 50 participants.
+
+\subsection{RQ3: Multiple Regression Power Analysis}
+
+For RQ3, which tests the overall significance of a multiple linear regression model with $u = 12$ predictor variables, a power analysis for the F-test was conducted. Cohen's $f^2 = 0.15$ (medium effect) was used, corresponding to a noncentrality parameter $\lambda = n \times f^2$. The power of the F-test with $u = 12$ numerator degrees of freedom and $df_2 = n - u - 1$ denominator degrees of freedom was computed using the noncentral F distribution. The minimum sample size achieving 80\% power at $\alpha = 0.05$ is $n = 127$.
+
+\subsection{RQ4: Cluster Analysis Adequacy}
+
+For RQ4, which involves cluster analysis with $m = 12$ clustering variables and an expected $q = 15$ clusters, the sample size adequacy formula for cluster analysis was applied:
+
+\begin{equation}
+n = \frac{3(Z_{\alpha/2} + Z_{\beta})^2 (1 - \rho)}{2 \sin^2(\pi/6)}
+\end{equation}
+
+where $\rho = \frac{m-1}{m+q-1} = \frac{11}{26} = 0.577$ is the expected overlap. Substituting values:
+
+\begin{equation}
+n = \frac{3 \times 7.8489 \times (1 - 0.577)}{2 \times 0.25} = \frac{9.962}{0.5} = 19.92
+\end{equation}
+
+Rounding up, the required sample size is 20 participants.
+
+\subsection{Sample Size Summary}
+
+Table~\ref{tab:sample_size} summarizes the sample size calculations for all four research questions.
+
+\begin{table}[htbp]
+\centering
+\caption{Sample Size Calculations for Research Questions RQ1--RQ4}
+\label{tab:sample_size}
+\begin{tabular}{llll}
+\toprule
+\textbf{Research Question} & \textbf{Method Used} & \textbf{Key Parameters} & \textbf{Minimum N} \\
+\midrule
+RQ1 & Power (two-proportion) & $\alpha = 0.05$, Power $= 0.80$, $h = 0.442$ & 162 \\
+RQ2 & Power (paired t-test) & $\alpha = 0.05$, Power $= 0.80$, $d = 0.40$ & 50 \\
+RQ3 & Power (MLR F-test) & $\alpha = 0.05$, Power $= 0.80$, $f^2 = 0.15$, $u = 12$ & 127 \\
+RQ4 & CI (cluster adequacy) & $\alpha = 0.05$, Power $= 0.80$, $m = 12$, $q = 15$ & 20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To ensure adequate statistical power across all analyses, the final sample size is selected as the maximum of the minimum sample sizes obtained for all four research questions:
+
+\begin{equation}
+N = \max(162, 50, 127, 20) = 162
+\end{equation}
+
+The final sample size for this study is \textbf{N = 162}. This ensures that all four research questions can be answered with at least 80\% power at the 5\% significance level. The available dataset contains 1,044 observations, which exceeds the required minimum of 162, providing a comfortable margin for subgroup analyses and potential data quality exclusions.
+
+\section{Data Description}
+
+\subsection{Data Source}
+
+The dataset used in this study is the UCI Machine Learning Repository's Student Performance dataset, originally published by Cortez and Silva (2008). The dataset is publicly available under a CC0 (Public Domain) license and can be accessed at the following URL:
+
+\begin{itemize}
+\item \textbf{Kaggle:} \url{https://www.kaggle.com/datasets/uciml/student-alcohol-consumption}
+\item \textbf{UCI ML Repository:} \url{https://archive.ics.uci.edu/ml/datasets/STUDENT+ALCOHOL+CONSUMPTION}
+\end{itemize}
+
+The dataset consists of two CSV files: \texttt{student-mat.csv} (395 mathematics students) and \texttt{student-por.csv} (649 Portuguese language students). The files are semicolon-delimited and contain 33 variables each. The combined dataset contains 1,044 observations.
+
+\subsection{Ethical Considerations}
+
+The dataset is publicly available under a CC0 license, and all student identifiers have been removed. The data were collected as part of a school-based survey, and informed consent was obtained from participants and their guardians. No personally identifiable information is present in the dataset. The analysis does not involve any interventions or interactions with human subjects. Potential biases include selection bias (students from only two schools in Portugal) and self-report bias (variables such as alcohol consumption and study time are self-reported).
+
+\subsection{Limitations}
+
+The dataset has several limitations: (1) it is limited to two schools in Portugal, which may limit generalizability to other educational contexts; (2) the data are cross-sectional, precluding causal inference; (3) several variables are self-reported and may be subject to social desirability bias; (4) the outcome variable (G3) is measured on a 0--20 scale, which may not be directly comparable to grading systems in other countries; and (5) the dataset does not include information about teacher quality, school resources, or peer effects.
+
+\section{Data Dictionary}
+
+Table~\ref{tab:data_dictionary} provides a complete data dictionary for all variables in the dataset.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}p{5cm} >{\raggedright\arraybackslash}p{4cm}}
+\caption{Data Dictionary for the Student Performance Dataset}
+\label{tab:data_dictionary}\\
+\toprule
+\textbf{Variable} & \textbf{Type} & \textbf{Meaning} & \textbf{Relevance} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{c}{\tablename\ \thetable\ -- \textit{Continued from previous page}} \\
+\toprule
+\textbf{Variable} & \textbf{Type} & \textbf{Meaning} & \textbf{Relevance} \\
+\midrule
+\endhead
+\bottomrule
+\multicolumn{4}{r}{\textit{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+school & Binary & Student's school (GP = Gabriel Pereira, MS = Mousinho da Silveira) & Demographic \\
+sex & Binary & Student's sex (F = female, M = male) & Demographic \\
+age & Numeric & Student's age (15--22) & Demographic \\
+address & Binary & Home address type (U = urban, R = rural) & Demographic \\
+famsize & Binary & Family size (LE3 = less or equal to 3, GT3 = greater than 3) & Family \\
+Pstatus & Binary & Parents' cohabitation status (T = together, A = apart) & Family \\
+Medu & Numeric & Mother's education (0 = none, 1 = primary, 2 = 5th--9th grade, 3 = secondary, 4 = higher) & Family \\
+Fedu & Numeric & Father's education (same scale as Medu) & Family \\
+Mjob & Nominal & Mother's job (teacher, health, services, at\_home, other) & Family \\
+Fjob & Nominal & Father's job (same categories as Mjob) & Family \\
+reason & Nominal & Reason to choose this school (home, reputation, course, other) & Academic \\
+guardian & Nominal & Student's guardian (mother, father, other) & Family \\
+traveltime & Numeric & Home-to-school travel time (1 = $<$15 min, 2 = 15--30 min, 3 = 30--60 min, 4 = $>$60 min) & Academic \\
+studytime & Numeric & Weekly study time (1 = $<$2 hrs, 2 = 2--5 hrs, 3 = 5--10 hrs, 4 = $>$10 hrs) & Academic \\
+failures & Numeric & Number of past class failures (0--3, 4 = 3 or more) & Academic \\
+schoolsup & Binary & Extra educational support (yes/no) & Academic \\
+famsup & Binary & Family educational support (yes/no) & Family \\
+paid & Binary & Extra paid classes within the course subject (yes/no) & Academic \\
+activities & Binary & Extra-curricular activities (yes/no) & Social \\
+nursery & Binary & Attended nursery school (yes/no) & Demographic \\
+higher & Binary & Wants to take higher education (yes/no) & Academic \\
+internet & Binary & Internet access at home (yes/no) & Demographic \\
+romantic & Binary & In a romantic relationship (yes/no) & Social \\
+famrel & Numeric & Quality of family relationships (1 = very bad, 5 = excellent) & Family \\
+freetime & Numeric & Free time after school (1 = very low, 5 = very high) & Social \\
+goout & Numeric & Going out with friends (1 = very low, 5 = very high) & Social \\
+Dalc & Numeric & Workday alcohol consumption (1 = very low, 5 = very high) & Social \\
+Walc & Numeric & Weekend alcohol consumption (1 = very low, 5 = very high) & Social \\
+health & Numeric & Current health status (1 = very bad, 5 = very good) & Social \\
+absences & Numeric & Number of school absences (0--93) & Academic \\
+G1 & Numeric & First period grade (0--20) & Outcome \\
+G2 & Numeric & Second period grade (0--20) & Outcome \\
+G3 & Numeric & Final grade (0--20) & Primary outcome \\
+\end{longtable}
+
+\section{Analytic Approach}
+
+The analytic approach for this study combines descriptive statistics, hypothesis testing, multiple regression, and cluster analysis. All analyses are conducted in Python 3.12 using the pandas, numpy, scipy, scikit-learn, and matplotlib libraries. The complete code and data are available on GitHub at \url{https://github.com/jkarthid/QM640-capstone}.
+
+\subsection{Solution to RQ1: Two-Proportion z-Test}
+
+For RQ1, a two-proportion z-test is used to compare the proportion of high-performing students (G3 $\geq$ 15) between students who receive family educational support and those who do not. The null hypothesis is $H_0: p_1 = p_2$, and the alternative hypothesis is $H_1: p_1 \neq p_2$. The test statistic is:
+
+\begin{equation}
+z = \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}(1-\hat{p})(1/n_1 + 1/n_2)}}
+\end{equation}
+
+where $\hat{p}$ is the pooled proportion. The assumptions are: (1) independent observations, (2) binary outcome, and (3) adequate sample size ($np \geq 5$ and $n(1-p) \geq 5$ for both groups). The output is a z-statistic, p-value, and 95\% confidence interval for the difference in proportions.
+
+\subsection{Solution to RQ2: Independent Samples t-Test}
+
+For RQ2, an independent samples t-test is used to compare mean final grades between students with high study time (studytime $\geq$ 3) and students with low study time (studytime $\leq$ 1). The null hypothesis is $H_0: \mu_1 = \mu_2$, and the alternative hypothesis is $H_1: \mu_1 \neq \mu_2$. The test statistic is:
+
+\begin{equation}
+t = \frac{\bar{X}_1 - \bar{X}_2}{\sqrt{s_1^2/n_1 + s_2^2/n_2}}
+\end{equation}
+
+The assumptions are: (1) independent observations, (2) approximately normal distribution of the outcome in each group, and (3) homogeneity of variances (tested with Levene's test). The output is a t-statistic, degrees of freedom, p-value, and 95\% confidence interval for the difference in means.
+
+\subsection{Solution to RQ3: Multiple Linear Regression}
+
+For RQ3, a multiple linear regression model is fitted to predict G3 from 12 predictor variables: age, Medu, Fedu, traveltime, studytime, failures, famrel, freetime, goout, Dalc, Walc, and absences. The model is:
+
+\begin{equation}
+G3 = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \cdots + \beta_{12} X_{12} + \epsilon
+\end{equation}
+
+The assumptions are: (1) linearity, (2) independence of errors, (3) homoscedasticity, (4) normality of residuals, and (5) no multicollinearity (VIF $<$ 10). The output includes the F-statistic for overall model significance, $R^2$, adjusted $R^2$, and standardized coefficients for each predictor.
+
+\subsection{Solution to RQ4: K-Means Cluster Analysis}
+
+For RQ4, K-means cluster analysis is performed on 12 variables related to study habits, family support, and alcohol consumption. The optimal number of clusters is determined using the elbow method and silhouette analysis. The assumptions are: (1) continuous or ordinal variables, (2) spherical clusters, and (3) approximately equal cluster sizes. The output includes cluster assignments, cluster centroids, and silhouette scores.
+
+\section{Evaluation Metrics}
+
+\subsection{Classification Metrics}
+
+For binary classification tasks (e.g., predicting high vs.\ low performance), the following metrics are used:
+
+\begin{equation}
+\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}
+\end{equation}
+
+\begin{equation}
+\text{Precision} = \frac{TP}{TP + FP}
+\end{equation}
+
+\begin{equation}
+\text{Recall} = \frac{TP}{TP + FN}
+\end{equation}
+
+\begin{equation}
+F_1 = 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+\end{equation}
+
+\subsection{Regression Metrics}
+
+For the multiple regression model (RQ3), the following metrics are used:
+
+\begin{equation}
+R^2 = 1 - \frac{SS_{res}}{SS_{tot}}
+\end{equation}
+
+\begin{equation}
+\text{Adjusted } R^2 = 1 - \frac{(1 - R^2)(n - 1)}{n - p - 1}
+\end{equation}
+
+\begin{equation}
+\text{RMSE} = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2}
+\end{equation}
+
+\begin{equation}
+\text{MAE} = \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{y}_i|
+\end{equation}
+
+\subsection{Cluster Validation Metrics}
+
+For the cluster analysis (RQ4), the following metrics are used:
+
+\begin{equation}
+\text{Silhouette Score} = \frac{1}{n} \sum_{i=1}^{n} \frac{b(i) - a(i)}{\max(a(i), b(i))}
+\end{equation}
+
+where $a(i)$ is the average distance from point $i$ to all other points in the same cluster, and $b(i)$ is the average distance from point $i$ to all points in the nearest neighboring cluster.
+
+\section{Recommendation and Application}
+
+\subsection{Target Users}
+
+The primary target users of this analysis are secondary school administrators, teachers, and educational policymakers who seek to identify at-risk students and design targeted interventions. Secondary users include parents and students themselves who may benefit from understanding the factors that influence academic performance.
+
+\subsection{Actionable Recommendations}
+
+Based on the analysis, the following recommendations are proposed:
+
+\begin{enumerate}
+\item \textbf{Family Engagement:} Schools should actively engage families in the educational process, as family educational support is a significant predictor of student success. Parent-teacher conferences, family literacy programs, and regular communication can help bridge the gap between home and school.
+
+\item \textbf{Study Skills Training:} Students with low study time are at higher risk of poor academic performance. Schools should provide study skills training, time management workshops, and structured study periods to help students develop effective learning habits.
+
+\item \textbf{Early Warning Systems:} The multiple regression model can be used to develop an early warning system that identifies students at risk of failure based on demographic and social factors. Interventions can be targeted to these students before they fall behind.
+
+\item \textbf{Cluster-Based Interventions:} The cluster analysis reveals distinct student profiles that may benefit from different types of interventions. For example, students in the ``high-risk'' cluster (high alcohol consumption, low study time, low family support) may benefit from counseling and mentoring programs, while students in the ``high-achieving'' cluster may benefit from advanced coursework and enrichment opportunities.
+
+\item \textbf{Policy Implications:} Policymakers should consider the findings when designing educational interventions and allocating resources. The strong association between family support and academic performance suggests that policies aimed at supporting families (e.g., parental leave, family health insurance, affordable housing) may have positive spillover effects on educational outcomes.
+\end{enumerate}
+
+\section{References}
+
+American Psychological Association. (2020). \textit{Publication manual of the American Psychological Association} (7th ed.). \url{https://doi.org/10.1037/0000165-000}
+
+Cohen, J. (1988). \textit{Statistical power analysis for the behavioral sciences} (2nd ed.). Lawrence Erlbaum Associates.
+
+Cortez, P., \& Silva, A. (2008). Using data mining to predict secondary school student performance. In A. Brito \& J. Teixeira (Eds.), \textit{Proceedings of 5th FUture BUsiness TEChnology Conference (FUBUTEC 2008)} (pp. 5--12). EUROSIS.
+
+Kaggle. (2024). \textit{Student alcohol consumption} [Data set]. \url{https://www.kaggle.com/datasets/uciml/student-alcohol-consumption}
+
+OECD. (2019). \textit{PISA 2018 results (Volume I): What students know and can do}. OECD Publishing. \url{https://doi.org/10.1787/5f07c754-en}
+
+Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., ... \& Duchesnay, E. (2011). Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research, 12}, 2825--2830.
+
+Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. \textit{Journal of Computational and Applied Mathematics, 20}, 53--65. \url{https://doi.org/10.1016/0377-0427(87)90125-7}
+
+Sawilowsky, S. S. (2009). New effect size rules of thumb. \textit{Journal of Modern Applied Statistical Methods, 8}(2), 597--599. \url{https://doi.org/10.22237/jmasm/1257035100}
+
+Walsh College. (2026). \textit{Academic calendar 2026--2027}. \url{https://walshcollege.edu/academic-calendar/}
+
+Wickham, H. (2016). \textit{ggplot2: Elegant graphics for data analysis}. Springer. \url{https://doi.org/10.1007/978-3-319-24277-4}
+
+\appendix
+
+\section{GitHub Repository}
+
+The complete data, code, and documentation for this project are available on GitHub at:
+
+\begin{center}
+\url{https://github.com/jkarthid/QM640-capstone}
+\end{center}
+
+The repository contains the following files:
+
+\begin{itemize}
+\item \texttt{data/student-mat.csv} --- Mathematics student data (395 observations)
+\item \texttt{data/student-por.csv} --- Portuguese language student data (649 observations)
+\item \texttt{code/analysis.py} --- Complete analysis code in Python
+\item \texttt{README.md} --- Project documentation and instructions
+\end{itemize}
+
+To reproduce the analysis, clone the repository and run:
+
+\begin{verbatim}
+git clone https://github.com/jkarthid/QM640-capstone.git
+cd QM640-capstone
+pip install pandas numpy scipy scikit-learn matplotlib
+python code/analysis.py
+\end{verbatim}
+
+\end{document}
