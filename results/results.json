@@ -1,0 +1,299 @@
+{
+  "data": {
+    "n_mat": 395,
+    "n_por": 649,
+    "n_total": 1044,
+    "n_vars": 34,
+    "db_path": "data/student_performance.db",
+    "sql_high_performers": 204
+  },
+  "preprocessing": {
+    "missing": 0,
+    "duplicates": 0,
+    "absences_p99": 25.57,
+    "numeric_preds": [
+      "age",
+      "Medu",
+      "Fedu",
+      "traveltime",
+      "studytime",
+      "failures",
+      "famrel",
+      "freetime",
+      "goout",
+      "Dalc",
+      "Walc",
+      "absences"
+    ],
+    "binary_preds": [
+      "school_gp",
+      "sex_male",
+      "address_urban",
+      "famsize_le3",
+      "pstatus_together",
+      "schoolsup_yes",
+      "famsup_yes",
+      "paid_yes",
+      "activities_yes",
+      "nursery_yes",
+      "higher_yes",
+      "internet_yes",
+      "romantic_yes"
+    ],
+    "nominal_preds": [
+      "Mjob",
+      "Fjob",
+      "reason",
+      "guardian"
+    ],
+    "cluster_vars": [
+      "studytime",
+      "failures",
+      "famrel",
+      "freetime",
+      "goout",
+      "Dalc",
+      "Walc",
+      "absences",
+      "Medu",
+      "Fedu",
+      "health",
+      "age"
+    ]
+  },
+  "eda": {
+    "G3_mean": 11.34,
+    "G3_sd": 3.86,
+    "G3_min": 0,
+    "G3_max": 20,
+    "high_performer_pct": 19.5,
+    "absences_mean": 4.43,
+    "absences_sd": 6.21,
+    "studytime_mean": 1.97,
+    "failures_mean": 0.26
+  },
+  "rq1": {
+    "n1": 640,
+    "n2": 404,
+    "p1": 0.1922,
+    "p2": 0.2005,
+    "z": -0.3297,
+    "p": 0.7416,
+    "h": -0.0209,
+    "ci": [
+      -0.0579,
+      0.0413
+    ],
+    "significant": false
+  },
+  "rq2": {
+    "n_high": 224,
+    "n_low": 317,
+    "mean_high": 12.43,
+    "sd_high": 3.79,
+    "mean_low": 10.58,
+    "sd_low": 3.89,
+    "levene_p": 0.873,
+    "t": 5.5146,
+    "p": 0.0,
+    "d": 0.4813,
+    "ci": [
+      1.1956,
+      2.5096
+    ],
+    "significant": true
+  },
+  "rq3": {
+    "models": [
+      {
+        "name": "Baseline_mean_only",
+        "n_features": 0,
+        "train_r2": 0.0,
+        "test_r2": -0.0002,
+        "train_rmse": 3.8422,
+        "test_rmse": 3.9324,
+        "train_mae": 2.8033,
+        "test_mae": 2.9091
+      },
+      {
+        "name": "A_numeric",
+        "n_features": 12,
+        "train_r2": 0.203,
+        "test_r2": 0.0762,
+        "train_rmse": 3.4301,
+        "test_rmse": 3.7793,
+        "train_mae": 2.4917,
+        "test_mae": 2.771,
+        "cv_r2_mean": 0.1493,
+        "cv_r2_sd": 0.0579,
+        "cv_rmse_mean": 3.5474,
+        "cv_rmse_sd": 0.1962,
+        "cv_mae_mean": 2.5762
+      },
+      {
+        "name": "B_numeric_binary",
+        "n_features": 25,
+        "train_r2": 0.2457,
+        "test_r2": 0.1185,
+        "train_rmse": 3.3369,
+        "test_rmse": 3.6918,
+        "train_mae": 2.4033,
+        "test_mae": 2.6368,
+        "cv_r2_mean": 0.179,
+        "cv_r2_sd": 0.0632,
+        "cv_rmse_mean": 3.4839,
+        "cv_rmse_sd": 0.1946,
+        "cv_mae_mean": 2.5036
+      },
+      {
+        "name": "C_full",
+        "n_features": 38,
+        "train_r2": 0.2627,
+        "test_r2": 0.091,
+        "train_rmse": 3.2992,
+        "test_rmse": 3.7488,
+        "train_mae": 2.3707,
+        "test_mae": 2.6318,
+        "cv_r2_mean": 0.1636,
+        "cv_r2_sd": 0.0703,
+        "cv_rmse_mean": 3.5167,
+        "cv_rmse_sd": 0.2178,
+        "cv_mae_mean": 2.5169
+      }
+    ],
+    "best_model": "B_numeric_binary",
+    "full_r2": 0.2285,
+    "full_adj_r2": 0.2095,
+    "full_f": 12.06,
+    "full_f_p": 0.0,
+    "rmse_full": 3.3931,
+    "mae_full": 2.4339,
+    "shapiro_w": 0.9219,
+    "shapiro_p": 8.035715097043809e-23,
+    "durbin_watson": 1.873,
+    "top_features": [
+      {
+        "feature": "failures",
+        "coefficient": -1.7511647458263035,
+        "std_coefficient": -0.2974447034739579
+      },
+      {
+        "feature": "paid_yes",
+        "coefficient": -1.0247049713412697,
+        "std_coefficient": -0.10823380537588137
+      },
+      {
+        "feature": "higher_yes",
+        "coefficient": 1.4781179105295517,
+        "std_coefficient": 0.1069042342671634
+      },
+      {
+        "feature": "schoolsup_yes",
+        "coefficient": -1.2525973927336933,
+        "std_coefficient": -0.1030967533531138
+      },
+      {
+        "feature": "Medu",
+        "coefficient": 0.3214222525532011,
+        "std_coefficient": 0.09359958624895083
+      },
+      {
+        "feature": "studytime",
+        "coefficient": 0.39797017621187025,
+        "std_coefficient": 0.08595714917715978
+      },
+      {
+        "feature": "romantic_yes",
+        "coefficient": -0.6236079028917947,
+        "std_coefficient": -0.07730280194306847
+      },
+      {
+        "feature": "goout",
+        "coefficient": -0.22632967222298456,
+        "std_coefficient": -0.06752927759278782
+      }
+    ]
+  },
+  "classifier": {
+    "accuracy": 0.8325,
+    "precision": 0.7143,
+    "recall": 0.2439,
+    "f1": 0.3636,
+    "auc": 0.792,
+    "cm": [
+      [
+        164,
+        4
+      ],
+      [
+        31,
+        10
+      ]
+    ]
+  },
+  "rq4": {
+    "stability": [
+      {
+        "k": 2,
+        "silhouette_mean": 0.151,
+        "silhouette_sd": 0.0018,
+        "ari_mean": 0.9752,
+        "ari_sd": 0.0277
+      },
+      {
+        "k": 3,
+        "silhouette_mean": 0.1101,
+        "silhouette_sd": 0.0007,
+        "ari_mean": 0.9032,
+        "ari_sd": 0.0368
+      },
+      {
+        "k": 4,
+        "silhouette_mean": 0.1109,
+        "silhouette_sd": 0.0003,
+        "ari_mean": 0.9822,
+        "ari_sd": 0.0111
+      },
+      {
+        "k": 5,
+        "silhouette_mean": 0.1079,
+        "silhouette_sd": 0.0027,
+        "ari_mean": 0.5277,
+        "ari_sd": 0.0121
+      },
+      {
+        "k": 6,
+        "silhouette_mean": 0.1029,
+        "silhouette_sd": 0.0008,
+        "ari_mean": 0.6451,
+        "ari_sd": 0.1969
+      }
+    ],
+    "best_k": 2,
+    "silhouette_best": 0.151,
+    "profiles": [
+      {
+        "cluster": 0,
+        "n": 680,
+        "G3_mean": 12.0,
+        "studytime": 2.15,
+        "failures": 0.13,
+        "Dalc": 1.11,
+        "Walc": 1.61,
+        "famrel": 4.0,
+        "absences": 3.54
+      },
+      {
+        "cluster": 1,
+        "n": 364,
+        "G3_mean": 10.11,
+        "studytime": 1.64,
+        "failures": 0.52,
+        "Dalc": 2.22,
+        "Walc": 3.55,
+        "famrel": 3.81,
+        "absences": 6.11
+      }
+    ]
+  }
+}

@@ -13,7 +13,7 @@ This repository contains the complete data, code, and documentation for the QM 6
 
 ## Sample Size
 
-Final sample size: **N = 162** (maximum across RQ1–RQ4 power analyses)
+Final sample size: **N = 198** (maximum across RQ1–RQ4 power analyses)
 
 ## Repository Structure
 

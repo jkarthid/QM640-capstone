@@ -1,0 +1,98 @@
+================================================================
+1. DATA LOADING AND DATABASE SETUP
+================================================================
+Mathematics students : 395
+Portuguese students  : 649
+Combined dataset     : 1044 rows x 34 columns
+SQLite database     : C:\Users\Jay\QM640-capstone\data\student_performance.db
+Table 'students'    : 1044 rows x 34 columns
+SQL check (G3 >= 15): 204 high performers
+
+================================================================
+2. PREPROCESSING
+================================================================
+Missing values : 0
+Duplicate rows : 0
+Absences 99th percentile cap : 25.57
+
+================================================================
+3. EXPLORATORY DATA ANALYSIS
+================================================================
+            G3       G1       G2  ...   health   famrel      age
+count  1044.00  1044.00  1044.00  ...  1044.00  1044.00  1044.00
+mean     11.34    11.21    11.25  ...     3.54     3.94    16.73
+std       3.86     2.98     3.29  ...     1.42     0.93     1.24
+min       0.00     0.00     0.00  ...     1.00     1.00    15.00
+25%      10.00     9.00     9.00  ...     3.00     4.00    16.00
+50%      11.00    11.00    11.00  ...     4.00     4.00    17.00
+75%      14.00    13.00    13.00  ...     5.00     5.00    18.00
+max      20.00    19.00    19.00  ...     5.00     5.00    22.00
+
+[8 rows x 11 columns]
+
+================================================================
+4. RQ1: TWO-PROPORTION Z-TEST
+================================================================
+famsup=yes : n=640, p=0.1922
+famsup=no  : n=404, p=0.2005
+z = -0.3297, p = 0.7416, Cohen's h = -0.0209
+95% CI for difference: [-0.0579, 0.0413]
+
+================================================================
+5. RQ2: INDEPENDENT SAMPLES T-TEST
+================================================================
+High study : n=224, mean=12.43, sd=3.79
+Low study  : n=317, mean=10.58, sd=3.89
+Levene p=0.8730; t=5.5146, p=0.000000, d=0.4813
+95% CI for mean difference: [1.1956, 2.5096]
+
+================================================================
+6. RQ3: REGRESSION (TRAIN/TEST + CV) AND CLASSIFIER
+================================================================
+A_numeric: train R2=0.203, test R2=0.0762, test RMSE=3.7793, CV R2=0.1493
+B_numeric_binary: train R2=0.2457, test R2=0.1185, test RMSE=3.6918, CV R2=0.179
+C_full: train R2=0.2627, test R2=0.091, test RMSE=3.7488, CV R2=0.1636
+
+Best model (B_numeric_binary): full-sample R2=0.2285, adj R2=0.2095, F=12.06, p=0.000e+00
+      feature  coefficient  std_coefficient
+     failures    -1.751165        -0.297445
+     paid_yes    -1.024705        -0.108234
+   higher_yes     1.478118         0.106904
+schoolsup_yes    -1.252597        -0.103097
+         Medu     0.321422         0.093600
+    studytime     0.397970         0.085957
+ romantic_yes    -0.623608        -0.077303
+        goout    -0.226330        -0.067529
+    school_gp     0.441884         0.050233
+ internet_yes     0.471432         0.049544
+Shapiro-Wilk: W=0.9219, p=8.036e-23; Durbin-Watson=1.873
+
+--- Logistic regression classifier (high performer) ---
+Accuracy=0.8325, Precision=0.7143, Recall=0.2439, F1=0.3636, AUC=0.7920
+Confusion matrix:
+ [[164   4]
+ [ 31  10]]
+
+================================================================
+7. RQ4: K-MEANS CLUSTERING WITH STABILITY
+================================================================
+k=2: silhouette=0.1510 (sd 0.0018), ARI=0.9752 (sd 0.0277)
+k=3: silhouette=0.1101 (sd 0.0007), ARI=0.9032 (sd 0.0368)
+k=4: silhouette=0.1109 (sd 0.0003), ARI=0.9822 (sd 0.0111)
+k=5: silhouette=0.1079 (sd 0.0027), ARI=0.5277 (sd 0.0121)
+k=6: silhouette=0.1029 (sd 0.0008), ARI=0.6451 (sd 0.1969)
+Selected k = 2
+Cluster 0 (n=680): G3=12.00, studytime=2.15, Dalc=1.11, Walc=1.61, failures=0.13
+Cluster 1 (n=364): G3=10.11, studytime=1.64, Dalc=2.22, Walc=3.55, failures=0.52
+
+================================================================
+8. ARCHITECTURE DIAGRAM
+================================================================
+Architecture figure saved.
+
+================================================================
+ANALYSIS COMPLETE
+================================================================
+Figures : C:\Users\Jay\QM640-capstone\figures
+Results : C:\Users\Jay\QM640-capstone\results\results.json
+Database: C:\Users\Jay\QM640-capstone\data\student_performance.db
