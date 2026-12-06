@@ -1,0 +1,447 @@
+{
+  "data": {
+    "n": 1044,
+    "cols": 34,
+    "sql_by_course": [
+      {
+        "course": "mathematics",
+        "n": 395,
+        "mean_g3": 10.42,
+        "at_risk": 130
+      },
+      {
+        "course": "portuguese",
+        "n": 649,
+        "mean_g3": 11.91,
+        "at_risk": 100
+      }
+    ],
+    "unique_students": 662,
+    "at_risk_n": 230,
+    "at_risk_pct": 22.0,
+    "n_features": 26
+  },
+  "split": {
+    "train": 831,
+    "test": 213,
+    "train_students": 529,
+    "test_students": 133,
+    "train_at_risk_pct": 21.5,
+    "test_at_risk_pct": 23.9,
+    "overlap_students": 0
+  },
+  "regression": {
+    "Baseline (mean)": {
+      "train": {
+        "r2": 0.0,
+        "rmse": 3.846,
+        "mae": 2.821
+      },
+      "test": {
+        "r2": -0.002,
+        "rmse": 3.928,
+        "mae": 2.865
+      },
+      "cv_rmse": 3.845,
+      "cv_rmse_sd": 0.183,
+      "cv_r2": -0.005,
+      "params": {}
+    },
+    "Linear regression": {
+      "train": {
+        "r2": 0.235,
+        "rmse": 3.364,
+        "mae": 2.434
+      },
+      "test": {
+        "r2": 0.348,
+        "rmse": 3.17,
+        "mae": 2.397
+      },
+      "cv_rmse": 3.512,
+      "cv_rmse_sd": 0.155,
+      "cv_r2": 0.161,
+      "params": {}
+    },
+    "Random forest": {
+      "train": {
+        "r2": 0.716,
+        "rmse": 2.049,
+        "mae": 1.438
+      },
+      "test": {
+        "r2": 0.419,
+        "rmse": 2.991,
+        "mae": 2.26
+      },
+      "cv_rmse": 3.252,
+      "cv_rmse_sd": 0.173,
+      "cv_r2": 0.279,
+      "params": {
+        "max_features": 0.5,
+        "min_samples_leaf": 3
+      }
+    },
+    "Gradient boosting": {
+      "train": {
+        "r2": 0.515,
+        "rmse": 2.679,
+        "mae": 1.978
+      },
+      "test": {
+        "r2": 0.441,
+        "rmse": 2.935,
+        "mae": 2.257
+      },
+      "cv_rmse": 3.302,
+      "cv_rmse_sd": 0.161,
+      "cv_r2": 0.256,
+      "params": {
+        "learning_rate": 0.03,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 20
+      }
+    },
+    "Neural network (MLP)": {
+      "train": {
+        "r2": 0.658,
+        "rmse": 2.249,
+        "mae": 1.681
+      },
+      "test": {
+        "r2": 0.367,
+        "rmse": 3.123,
+        "mae": 2.348
+      },
+      "cv_rmse": 3.64,
+      "cv_rmse_sd": 0.143,
+      "cv_r2": 0.096,
+      "params": {
+        "alpha": 1.0
+      }
+    }
+  },
+  "best_regressor": "Random forest",
+  "rq3": {
+    "r2": 0.2649,
+    "adj_r2": 0.2462,
+    "F": 14.1,
+    "df1": 26,
+    "df2": 1017,
+    "p": 9.801356440855878e-52,
+    "std_coef": {
+      "failures": -0.269,
+      "course_por": 0.23,
+      "higher_yes": 0.12,
+      "schoolsup_yes": -0.102,
+      "studytime": 0.092,
+      "school_gp": 0.091,
+      "Medu": 0.089,
+      "romantic_yes": -0.081
+    }
+  },
+  "classification": {
+    "Baseline (majority)": {
+      "train": {
+        "accuracy": 0.785,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "auc": 0.5
+      },
+      "test": {
+        "accuracy": 0.761,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "auc": 0.5
+      },
+      "cv_auc": 0.5,
+      "cv_f1": 0.0,
+      "params": {}
+    },
+    "Logistic regression": {
+      "train": {
+        "accuracy": 0.75,
+        "precision": 0.447,
+        "recall": 0.682,
+        "f1": 0.54,
+        "auc": 0.811
+      },
+      "test": {
+        "accuracy": 0.751,
+        "precision": 0.488,
+        "recall": 0.784,
+        "f1": 0.602,
+        "auc": 0.832
+      },
+      "cv_auc": 0.765,
+      "cv_f1": 0.492,
+      "params": {
+        "C": 0.01
+      }
+    },
+    "Random forest": {
+      "train": {
+        "accuracy": 0.81,
+        "precision": 0.535,
+        "recall": 0.905,
+        "f1": 0.672,
+        "auc": 0.916
+      },
+      "test": {
+        "accuracy": 0.7,
+        "precision": 0.424,
+        "recall": 0.706,
+        "f1": 0.529,
+        "auc": 0.817
+      },
+      "cv_auc": 0.802,
+      "cv_f1": 0.538,
+      "params": {
+        "max_features": 0.5,
+        "min_samples_leaf": 10
+      }
+    },
+    "Gradient boosting": {
+      "train": {
+        "accuracy": 0.779,
+        "precision": 0.492,
+        "recall": 0.866,
+        "f1": 0.628,
+        "auc": 0.884
+      },
+      "test": {
+        "accuracy": 0.69,
+        "precision": 0.41,
+        "recall": 0.667,
+        "f1": 0.507,
+        "auc": 0.793
+      },
+      "cv_auc": 0.793,
+      "cv_f1": 0.521,
+      "params": {
+        "learning_rate": 0.03,
+        "max_leaf_nodes": 8,
+        "min_samples_leaf": 40
+      }
+    },
+    "Neural network (MLP)": {
+      "train": {
+        "accuracy": 0.83,
+        "precision": 0.839,
+        "recall": 0.263,
+        "f1": 0.4,
+        "auc": 0.846
+      },
+      "test": {
+        "accuracy": 0.798,
+        "precision": 0.667,
+        "recall": 0.314,
+        "f1": 0.427,
+        "auc": 0.832
+      },
+      "cv_auc": 0.617,
+      "cv_f1": 0.152,
+      "params": {
+        "alpha": 0.1
+      }
+    }
+  },
+  "best_classifier": "Random forest",
+  "confusion_matrix": [
+    [
+      113,
+      49
+    ],
+    [
+      15,
+      36
+    ]
+  ],
+  "risk_tiers_test": {
+    "Low": {
+      "n": 96,
+      "fail_rate": 0.052
+    },
+    "Medium": {
+      "n": 77,
+      "fail_rate": 0.273
+    },
+    "High": {
+      "n": 40,
+      "fail_rate": 0.625
+    }
+  },
+  "permutation_importance": {
+    "failures": 0.1309,
+    "course_por": 0.0828,
+    "school_gp": 0.0148,
+    "higher_yes": 0.0108,
+    "goout": 0.0065,
+    "absences": 0.005,
+    "sex_male": 0.0045,
+    "traveltime": 0.0043,
+    "schoolsup_yes": 0.0036,
+    "Walc": 0.0033
+  },
+  "tests": {
+    "all": {
+      "rq1": {
+        "n1": 640,
+        "n2": 404,
+        "p1": 0.1922,
+        "p2": 0.2005,
+        "z": -0.33,
+        "p": 0.7416,
+        "h": -0.021,
+        "ci": [
+          -0.0579,
+          0.0413
+        ]
+      },
+      "rq2": {
+        "n1": 224,
+        "n2": 317,
+        "m1": 12.43,
+        "m2": 10.58,
+        "sd1": 3.79,
+        "sd2": 3.89,
+        "levene_p": 0.873,
+        "t": 5.515,
+        "df": 539.0,
+        "p": 5.4307918128082816e-08,
+        "d": 0.481
+      },
+      "rq2_anova": {
+        "F": 10.37,
+        "p": 9.920003732662379e-07,
+        "eta2": 0.029
+      }
+    },
+    "excl_zero": {
+      "rq1": {
+        "n1": 613,
+        "n2": 378,
+        "p1": 0.2007,
+        "p2": 0.2143,
+        "z": -0.516,
+        "p": 0.6061,
+        "h": -0.034,
+        "ci": [
+          -0.0658,
+          0.0385
+        ]
+      },
+      "rq2": {
+        "n1": 215,
+        "n2": 296,
+        "m1": 12.95,
+        "m2": 11.33,
+        "sd1": 2.86,
+        "sd2": 2.77,
+        "levene_p": 0.207,
+        "t": 6.445,
+        "df": 509.0,
+        "p": 2.68652496826424e-10,
+        "d": 0.578
+      },
+      "rq2_anova": {
+        "F": 13.57,
+        "p": 1.115589130632996e-08,
+        "eta2": 0.04
+      }
+    },
+    "rq1_by_course": {
+      "mathematics": {
+        "n1": 242,
+        "n2": 153,
+        "p1": 0.1736,
+        "p2": 0.2026,
+        "z": -0.725,
+        "p": 0.4685,
+        "h": -0.074,
+        "ci": [
+          -0.1086,
+          0.0505
+        ]
+      },
+      "portuguese": {
+        "n1": 398,
+        "n2": 251,
+        "p1": 0.2035,
+        "p2": 0.1992,
+        "z": 0.133,
+        "p": 0.8939,
+        "h": 0.011,
+        "ci": [
+          -0.059,
+          0.0676
+        ]
+      }
+    },
+    "regression_excl_zero": {
+      "Linear regression": {
+        "r2": 0.366,
+        "rmse": 2.305,
+        "mae": 1.877
+      },
+      "Random forest": {
+        "r2": 0.384,
+        "rmse": 2.272,
+        "mae": 1.82
+      }
+    },
+    "rq4": {
+      "silhouette": {
+        "2": 0.15,
+        "3": 0.11,
+        "4": 0.111,
+        "5": 0.103,
+        "6": 0.102
+      },
+      "sizes": [
+        680,
+        364
+      ],
+      "welch_t": 7.81,
+      "welch_df": 764.8,
+      "p": 1.873138029995856e-14,
+      "d": 0.505,
+      "ari_kmeans_vs_ward": 0.472,
+      "ari_full_vs_unique": 0.958,
+      "at_risk_rate_by_cluster": [
+        0.163,
+        0.327
+      ],
+      "profiles": {
+        "0": {
+          "G3": 12.0,
+          "studytime": 2.15,
+          "failures": 0.13,
+          "Dalc": 1.11,
+          "Walc": 1.61,
+          "absences": 3.54,
+          "goout": 2.72,
+          "Medu": 2.66
+        },
+        "1": {
+          "G3": 10.11,
+          "studytime": 1.64,
+          "failures": 0.52,
+          "Dalc": 2.22,
+          "Walc": 3.55,
+          "absences": 6.11,
+          "goout": 3.97,
+          "Medu": 2.5
+        }
+      }
+    }
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "runtime_sec": 68.1
+  }
+}

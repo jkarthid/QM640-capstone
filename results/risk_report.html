@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Early-Warning Report</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:24px;color:#222;background:#fff}
+h1{font-size:22px;margin:0 0 4px} p.sub{color:#555;margin:0 0 16px}
+.cards{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.card{border-left:6px solid;padding:8px 16px;background:#f6f6f6;min-width:120px}
+.card b{display:block;font-size:24px} table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef3f8;cursor:pointer} .tag{color:#fff;padding:2px 8px;border-radius:10px}
+</style></head><body>
+<h1>Student Early-Warning Report</h1>
+<p class="sub">Generated December 06, 2026 &middot; model: Random forest
+(test AUC 0.82) &middot; risk = probability of a final grade below 10/20.
+Scores support, and do not replace, teacher judgement.</p>
+<div class="cards"><div class='card' style='border-color:#B5473A'><b>3</b><span>High risk</span></div><div class='card' style='border-color:#D08A2E'><b>10</b><span>Medium risk</span></div><div class='card' style='border-color:#4E8A5B'><b>12</b><span>Low risk</span></div></div>
+<table id="t"><thead><tr><th>Ref</th><th>School</th><th>Course</th><th>Tier</th>
+<th>Risk probability</th><th>Predicted grade</th><th>Flags for review</th></tr></thead>
+<tbody><tr><td>S024</td><td>MS</td><td>portuguese</td><td><span class='tag' style='background:#B5473A'>High</span></td><td>0.86</td><td>5.7</td><td>1 past failure(s); no plan for higher education; studies &lt; 2 h/week</td></tr>
+<tr><td>S018</td><td>GP</td><td>mathematics</td><td><span class='tag' style='background:#B5473A'>High</span></td><td>0.86</td><td>8.4</td><td>2 past failure(s); high alcohol use; already receives school support</td></tr>
+<tr><td>S002</td><td>MS</td><td>portuguese</td><td><span class='tag' style='background:#B5473A'>High</span></td><td>0.77</td><td>8.9</td><td>2 past failure(s)</td></tr>
+<tr><td>S001</td><td>GP</td><td>mathematics</td><td><span class='tag' style='background:#D08A2E'>Medium</span></td><td>0.69</td><td>10.3</td><td>1 past failure(s); already receives school support</td></tr>
+<tr><td>S012</td><td>GP</td><td>portuguese</td><td><span class='tag' style='background:#D08A2E'>Medium</span></td><td>0.67</td><td>8.0</td><td>2 past failure(s)</td></tr>
+<tr><td>S009</td><td>GP</td><td>mathematics</td><td><span class='tag' style='background:#D08A2E'>Medium</span></td><td>0.61</td><td>11.3</td><td>no major flags</td></tr>
+<tr><td>S019</td><td>GP</td><td>mathematics</td><td><span class='tag' style='background:#D08A2E'>Medium</span></td><td>0.60</td><td>10.0</td><td>no major flags</td></tr>
+<tr><td>S014</td><td>GP</td><td>mathematics</td><td><span class='tag' style='background:#D08A2E'>Medium</span></td><td>0.58</td><td>11.1</td><td>no major flags</td></tr>
+<tr><td>S003</td><td>GP</td><td>mathematics</td><td><span class='tag' style='background:#D08A2E'>Medium</span></td><td>0.56</td><td>10.8</td><td>no major flags</td></tr>
+<tr><td>S020</td><td>MS</td><td>portuguese</td><td><span class='tag' style='background:#D08A2E'>Medium</span></td><td>0.53</td><td>10.5</td><td>studies &lt; 2 h/week</td></tr>
+<tr><td>S004</td><td>MS</td><td>portuguese</td><td><span class='tag' style='background:#D08A2E'>Medium</span></td><td>0.52</td><td>12.1</td><td>no major flags</td></tr>
+<tr><td>S013</td><td>GP</td><td>portuguese</td><td><span class='tag' style='background:#D08A2E'>Medium</span></td><td>0.51</td><td>10.0</td><td>no plan for higher education; studies &lt; 2 h/week; high alcohol use</td></tr>
+<tr><td>S023</td><td>MS</td><td>portuguese</td><td><span class='tag' style='background:#D08A2E'>Medium</span></td><td>0.43</td><td>10.5</td><td>studies &lt; 2 h/week</td></tr>
+<tr><td>S011</td><td>MS</td><td>portuguese</td><td><span class='tag' style='background:#4E8A5B'>Low</span></td><td>0.40</td><td>12.2</td><td>no major flags</td></tr>
+<tr><td>S017</td><td>MS</td><td>portuguese</td><td><span class='tag' style='background:#4E8A5B'>Low</span></td><td>0.39</td><td>12.1</td><td>no major flags</td></tr>
+<tr><td>S025</td><td>GP</td><td>portuguese</td><td><span class='tag' style='background:#4E8A5B'>Low</span></td><td>0.38</td><td>11.9</td><td>18 absences; studies &lt; 2 h/week; high alcohol use</td></tr>
+<tr><td>S007</td><td>GP</td><td>mathematics</td><td><span class='tag' style='background:#4E8A5B'>Low</span></td><td>0.34</td><td>12.9</td><td>no major flags</td></tr>
+<tr><td>S022</td><td>MS</td><td>portuguese</td><td><span class='tag' style='background:#4E8A5B'>Low</span></td><td>0.28</td><td>14.1</td><td>no major flags</td></tr>
+<tr><td>S015</td><td>MS</td><td>portuguese</td><td><span class='tag' style='background:#4E8A5B'>Low</span></td><td>0.20</td><td>13.6</td><td>no major flags</td></tr>
+<tr><td>S021</td><td>GP</td><td>portuguese</td><td><span class='tag' style='background:#4E8A5B'>Low</span></td><td>0.19</td><td>12.6</td><td>no major flags</td></tr>
+<tr><td>S010</td><td>GP</td><td>portuguese</td><td><span class='tag' style='background:#4E8A5B'>Low</span></td><td>0.17</td><td>11.3</td><td>already receives school support</td></tr>
+<tr><td>S005</td><td>GP</td><td>portuguese</td><td><span class='tag' style='background:#4E8A5B'>Low</span></td><td>0.13</td><td>12.0</td><td>studies &lt; 2 h/week</td></tr>
+<tr><td>S016</td><td>GP</td><td>portuguese</td><td><span class='tag' style='background:#4E8A5B'>Low</span></td><td>0.10</td><td>13.2</td><td>no major flags</td></tr>
+<tr><td>S008</td><td>GP</td><td>portuguese</td><td><span class='tag' style='background:#4E8A5B'>Low</span></td><td>0.10</td><td>12.6</td><td>no major flags</td></tr>
+<tr><td>S006</td><td>GP</td><td>portuguese</td><td><span class='tag' style='background:#4E8A5B'>Low</span></td><td>0.05</td><td>14.2</td><td>no major flags</td></tr></tbody></table>
+<script>
+document.querySelectorAll('th').forEach((th,i)=>th.onclick=()=>{
+ const b=document.querySelector('#t tbody'),r=[...b.rows],asc=th.dataset.asc!=='1';
+ r.sort((x,y)=>{const a=x.cells[i].innerText,c=y.cells[i].innerText,n=parseFloat(a)-parseFloat(c);
+ return (isNaN(n)?a.localeCompare(c):n)*(asc?1:-1)});th.dataset.asc=asc?'1':'0';r.forEach(x=>b.appendChild(x))});
+</script></body></html>

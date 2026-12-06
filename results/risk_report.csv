@@ -1,0 +1,26 @@
+student_ref,school,course,risk_probability,risk_tier,predicted_final_grade,flags
+S024,MS,portuguese,0.865,High,5.7,1 past failure(s); no plan for higher education; studies < 2 h/week
+S018,GP,mathematics,0.858,High,8.4,2 past failure(s); high alcohol use; already receives school support
+S002,MS,portuguese,0.766,High,8.9,2 past failure(s)
+S001,GP,mathematics,0.689,Medium,10.3,1 past failure(s); already receives school support
+S012,GP,portuguese,0.67,Medium,8.0,2 past failure(s)
+S009,GP,mathematics,0.606,Medium,11.3,no major flags
+S019,GP,mathematics,0.597,Medium,10.0,no major flags
+S014,GP,mathematics,0.585,Medium,11.1,no major flags
+S003,GP,mathematics,0.555,Medium,10.8,no major flags
+S020,MS,portuguese,0.533,Medium,10.5,studies < 2 h/week
+S004,MS,portuguese,0.523,Medium,12.1,no major flags
+S013,GP,portuguese,0.507,Medium,10.0,no plan for higher education; studies < 2 h/week; high alcohol use
+S023,MS,portuguese,0.433,Medium,10.5,studies < 2 h/week
+S011,MS,portuguese,0.399,Low,12.2,no major flags
+S017,MS,portuguese,0.394,Low,12.1,no major flags
+S025,GP,portuguese,0.379,Low,11.9,18 absences; studies < 2 h/week; high alcohol use
+S007,GP,mathematics,0.339,Low,12.9,no major flags
+S022,MS,portuguese,0.282,Low,14.1,no major flags
+S015,MS,portuguese,0.2,Low,13.6,no major flags
+S021,GP,portuguese,0.187,Low,12.6,no major flags
+S010,GP,portuguese,0.169,Low,11.3,already receives school support
+S005,GP,portuguese,0.133,Low,12.0,studies < 2 h/week
+S016,GP,portuguese,0.103,Low,13.2,no major flags
+S008,GP,portuguese,0.1,Low,12.6,no major flags
+S006,GP,portuguese,0.049,Low,14.2,no major flags
